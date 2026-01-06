@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for record in data  %}
+        <h1> {{record.name}} </h1>
+        <img controls src="{{record.image.url}}" alt="image">
+        <video controls src="{{record.videos.url}}"></video>
+    
+    {% endfor %}
+</body>
+</html>

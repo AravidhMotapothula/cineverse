@@ -1,0 +1,551 @@
+{% extends "Base.html" %}
+
+{% block content %}
+    <h1>Hello</h1>
+{% endblock content %} 
+
+{% block register %}
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Registration</title>
+        
+    </head>
+    <body>
+        <div class = "container">
+
+        <div class ="title">Registration</div>
+        {% for msg in messages %}
+                {{ msg }}
+        {% endfor %}
+        <div class="content">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="user-details">
+                <div class="input-box">
+                    <span class="details">Name</span>
+                    <input type="text" name="username" placeholder="Enter your name" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Age</span>
+                    <input type="number" name="age" placeholder="Enter your age" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">place</span>
+                    <input type="text" name="location" placeholder="Enter your place" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">contact</span>
+                    <input type="text" name="mobile" placeholder="Enter your number" required>
+                </div>
+            </div>
+            <div class="button">
+                <input type="submit" value="Register"> <br> <br>
+            </div>
+        </form>
+        <a href="{% url "display"%}">
+            <button> display </button>
+        </a> 
+    {% comment %} </div>
+
+        {% if username %}
+        <h1> I am {{username}} </h1>
+        <h2>I am {{age}} years old </h2>
+        <h3> I am from {{location}}</h3>
+        <h4> My Phone Number is {{mobile}} </h4>
+        {% endif %}
+    </div> {% endcomment %}
+
+    </body>
+    </html>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+    *{
+        margin:0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+        }
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 10px;
+        background-image: linear-gradient(135deg, #F97794 10%, #623AA2 100%);
+    }
+    .container{
+        background-image: linear-gradient(135deg, #f6d242 10%, #FF52E5 100%);
+        border-radius: 5px;
+        padding: 35px 30PX;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        max-width: 700px;
+        width: 100%;
+    }
+    .container .title{
+        font-size: 25px;
+        font-weight: 500;
+        position: relative;
+    }
+
+    .container.title::before{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 30px;
+        border-radius: 5px;
+        background: linear-gradient(135deg,blue,aqua);
+
+    }
+
+    .content form .user-details{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin: 20px 0 12px 0;
+    }
+    form .user-details .input-box{
+        margin-bottom: 15px;
+        width: calc(100% /2 - 20px);
+    }
+    form .input-box span .details{
+        display: block;
+        font-weight: 500;
+        margin-bottom: 5px;
+
+    }
+
+    .user-details .input-box input{
+        height: 45px;
+        width: 100%;
+        outline: none;
+        font-size: 16px;
+        border-radius: 5px;
+        padding-left: 15px;
+        border: 1px solid #ccc;
+        border-bottom-width:2px ;
+        transition: all 0.35 ease;
+    }
+    .user-details .input-box input:focus,
+    .user-details .input-box input:valid {
+        border-color: #9b59b6;
+    }
+
+    form .gender-details .gender-title{
+        font-size: 20px;
+        font-weight: 500;
+    }
+    form .category{
+        display: flex;
+        width: 80%;
+        margin: 14px 0;
+        justify-content: space-between;
+    }
+    form .category label .dot{
+        height: 10px;
+        width: 10px;
+        border-radius: 50%;
+        margin-right: 10px;
+        background: #d9d9d9;
+        border: 5px solid transparent;
+        transition: all 0.35 ease;
+    }
+    #dot-1:checked~.category label .one,
+    #dot-2:checked~.category label .two,
+    #dot-3:checked~.category label .three{
+        background-image: linear-gradient(blue,aqua);
+        border-color: #d9d9d9;
+
+    }
+
+    form input[type="radio"]{
+        display: none;
+    }
+    form.button {
+        height: 45px;
+        margin: 35px 0;
+    }
+    form .button input{
+        height: 100%;
+        width: 100%;
+        border-radius: 5px;
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        cursor:pointer;
+        transition: all 0.35 ease;
+        background-image: linear-gradient(135deg,#48c6ef 10%,#6f86d6 100%);
+    }
+    form.button input:hover{
+        background-image: linear-gradient(135deg,#48c6ef 10%,#6f86d6 100%);
+    }
+
+    @media(max-width:584px){
+        .container{
+            max-width: 100%;
+        }
+        form .user-details .input-box{
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        form.category{
+            width: 100%;
+        }
+        .content form .user-details{
+            max-height: 300px;
+            overflow-y:scroll ;
+        }
+        .user-details::-webkit-scrollbar{
+            width: 5px;
+        }
+    }
+
+    @media(max-width:459px){
+        .container .content .category{
+            flex-direction: column;
+        }
+    }
+    .details::after{
+        content:" *"
+        color:red;
+    }
+    
+    </style>
+{% endblock register %}
+
+
+{% block display %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 10px;
+            background: rgb(2,0,36);
+            background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(235,186,230,1) 77%, rgba(0,212,255,1) 100%);
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 3px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: blue;
+            color: white;
+        }
+
+        tr {
+            background-color: white;
+        }
+
+        input[type="search"] {
+            padding: 10px;
+            width: 40%;
+            margin: 20px auto;
+            display: block;
+            font-size: 16px;
+        }
+
+        .not-found {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h3 style="text-align: center;"></h3>
+
+    <!-- Search form -->
+    <form method="POST" action="{% url 'display' %}">
+        {% csrf_token %} 
+        <input type="search" id="search" name="search" placeholder="Search by name..." value="{{ request.POST.search }}">
+        <p id="noData" class="not-found" style="{% if not students %} display: block; {% else %} display: none; {% endif %}">
+            Data not found
+        </p>
+    </form>
+
+    <div class="full-page">
+        <h1 style="text-align: center; color:#333">Students Details</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>S.NO</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Location</th>
+                    <th>Mobile</th>
+                    <th>Delete</th>
+                    <th>Update</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in students %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.age }}</td>
+                    <td>{{ record.location }}</td>
+                    <td>{{ record.mobile }}</td>
+                    
+                    <td>
+                        <a href="{% url 'delete' record.id %}">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'edit' record.id %}">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html> 
+
+{% endblock display %}
+
+{% block update %}
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Registration</title>
+        <link rel="icon" href="https://cdn-icons-png.freepik.com/256/8515/8515501.png?semt=ais_hybrid">
+        
+    </head>
+    <body>
+        <div class = "container">
+        <div class ="title">Registration Form</div>
+        <div class="content">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="user-details">
+                <div class="input-box">
+                    <span class="details">Name</span>
+                    <input type="text" name="username" placeholder="Enter your name" value={{student.name}} required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Age</span>
+                    <input type="number" name="age" placeholder="Enter your age" value={{student.age}} required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Place</span>
+                    <input type="text" name="location" placeholder="Enter your place" value={{student.location}} required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">mobile</span>
+                    <input type="tel" name="mobile" placeholder="Enter your number"  value={{ student.contact}} >
+                </div>
+            </div>
+            <div class="button">
+                <input type="submit" value="Register"> <br> <br>
+            </div>
+        </form>
+        <a href="{% url "display" %}">
+            <button> display </button>
+        </a>
+    </div>    
+    </div>
+    </body>
+    </html>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+    *{
+        margin:0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+        }
+        
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 10px;
+        background: rgb(2,0,36);
+    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(121,9,111,1) 35%, rgba(0,212,255,1) 100%);
+
+
+    .container{
+        background: rgb(131,58,180);
+        background: linear-gradient(90deg, rgba(131,58,180,1) 0%, rgba(73,29,253,1) 50%, rgba(252,176,69,1) 100%);
+        border-radius: 5px;
+        padding: 35px 30PX;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        max-width: 700px;
+        width: 100%;
+    }
+    .container .title{
+        font-size: 25px;
+        font-weight: 500;
+        position: relative;
+    }
+
+    .container.title::before{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 30px;
+        border-radius: 5px;
+        background: linear-gradient(135deg,blue,aqua);
+
+    }
+
+    .content form .user-details{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin: 20px 0 12px 0;
+    }
+    form .user-details .input-box{
+        margin-bottom: 15px;
+        width: calc(100% /2 - 20px);
+    }
+    form .input-box span .details{
+        display: block;
+        font-weight: 500;
+        margin-bottom: 5px;
+
+    }
+
+    .user-details .input-box input{
+        height: 45px;
+        width: 100%;
+        outline: none;
+        font-size: 16px;
+        border-radius: 5px;
+        padding-left: 15px;
+        border: 1px solid #ccc;
+        border-bottom-width:2px ;
+        transition: all 0.35 ease;
+    }
+    .user-details .input-box input:focus,
+    .user-details .input-box input:valid {
+        border-color: #9b59b6;
+    }
+
+    form .gender-details .gender-title{
+        font-size: 20px;
+        font-weight: 500;
+    }
+    form .category{
+        display: flex;
+        width: 80%;
+        margin: 14px 0;
+        justify-content: space-between;
+    }
+    form .category label .dot{
+        height: 10px;
+        width: 10px;
+        border-radius: 50%;
+        margin-right: 10px;
+        background: #d9d9d9;
+        border: 5px solid transparent;
+        transition: all 0.35 ease;
+    }
+    #dot-1:checked~.category label .one,
+    #dot-2:checked~.category label .two,
+    #dot-3:checked~.category label .three{
+        background-image: linear-gradient(blue,aqua);
+        border-color: #d9d9d9;
+
+    }
+
+    form input[type="radio"]{
+        display: none;
+    }
+    form.button {
+        height: 45px;
+        margin: 35px 0;
+    }
+    form .button input{
+        height: 10%;
+        width: 100%;
+        border-radius: 5px;
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        cursor:pointer;
+        transition: all 0.35 ease;
+        background-image: linear-gradient(135deg,#48c6ef 10%,#6f86d6 100%);
+    }
+    form.button input:hover{
+        background-image: linear-gradient(135deg,#48c6ef 10%,#6f86d6 100%);
+    }
+
+    @media(max-width:584px){
+        .container{
+            max-width: 100%;
+        }
+        form .user-details .input-box{
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        form.category{
+            width: 100%;
+        }
+        .content form .user-details{
+            max-height: 300px;
+            overflow-y:scroll ;
+        }
+        .user-details::-webkit-scrollbar{
+            width: 5px;
+        }
+    }
+
+    @media(max-width:459px){
+        .container .content .category{
+            flex-direction: column;
+        }
+    }
+    .details::after{
+        content:" *"
+        color:red;
+    }
+    
+    </style>
+{% endblock update %}

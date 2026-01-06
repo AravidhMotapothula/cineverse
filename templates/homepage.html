@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>TaskCanvas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>TaskCanvas</h1>
+        <p>Paint Your Day with Productivity.</p>
+        <div class="buttons">
+            <a href="{% url "signup" %}">
+            <button class="btn">SIGN UP</button>
+            </a>
+            <a href="{% url "signin" %}">
+            <button class="btn" >SIGN IN</button>
+        </a>
+            
+        </div>
+    </div>
+</body>
+</html>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #0a98a4, #5741d9);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+    
+    .container {
+        text-align: center;
+    }
+    
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+    
+    p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+    }
+    
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+        color: white;
+        background-color: transparent;
+        border: 2px solid white;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    
+    .btn:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+</style>

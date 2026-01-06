@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA4RR3BcmdG4t6JXiz5U-Pkctlb-B7B9to1g&s">
+    <title>RHYME</title>
+</head>
+<style>
+    body{
+        background-image: conic-gradient(green 0deg,green 90deg,yellow 90deg, yellow 180deg,blue 180deg,blue 270deg,red 270deg);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        padding: 20px;
+    }
+        .container{
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width:100;
+            max-width: 600px;
+            position: relative;
+            border: 1px sold aqua;
+        }
+        .decorative-line{
+            height: 1px;
+            background-color: #bdbdbd;
+            margin: 10px 0;
+            border-radius: 1px;
+        }
+        .father{
+            color: #37474f;
+        }
+        .son{
+            color: #d32f2f;
+        }
+        h1:hover{
+            color: #22e168;
+            transform: tr;
+        }
+        h1{
+            margin: 15px 0;
+            position: relative;
+            transition: tranform 0.3s color 0.3s;
+            padding: 10px 0;
+        }
+</style>
+<body>
+    <div class="container">
+    <h1 class="father"> {{ father }} : {{ son }}, {{ son }} </h1>
+    <div class="decorative-line"></div>
+    <h1> {{ son }} : Yes, papa </h1>
+    <div class="decorative-line"></div>
+    <h1> {{ father }} : Eating sugar ? </h1>
+    <div class="decorative-line"></div>
+    <h1> {{ son }} : No, papa </h1>
+    <div class="decorative-line"></div>
+    <h1> {{ father }} : Telling lies? </h1>
+    <div class="decorative-line"></div>
+    <h1> {{ son }} : No, papa </h1>
+    <div class="decorative-line"></div>
+    <h1> {{ father }} : Open your mouth </h1>
+    <div class="decorative-line"></div>
+    <h1> {{ son }} : Ah, ah, ah</h1>
+    </div>
+</body>
+</html>
